@@ -158,6 +158,9 @@ DEFAULTS: dict[str, Any] = {
     "myst_links_external_new_tab": True,
     # each diagram as tall as its content, not sphinxcontrib-mermaid's fixed 500px
     "mermaid_height": "auto",
+    # dev.nominal.io serves this version itself (scripts/shared.py in nominal-io/dev.nominal.io pins
+    # the same), so change both together. It includes the ELK layout: no mermaid_include_elk.
+    "mermaid_version": "12.4.1",
     # a page's code blocks run in order, like a notebook's cells, so a name imported in one block
     # links in the blocks after it
     "codeautolink_concat_default": True,
@@ -167,12 +170,25 @@ DEFAULTS: dict[str, Any] = {
 }
 
 
+# How Mermaid draws, as before Mermaid 12 changed each default: its classic look rather than "neo",
+# dagre unless a diagram asks for another layout (front matter `layout: elk`), and labels wrapped at
+# 200px rather than 120px. A project's own mermaid_init_config wins, setting by setting.
+MERMAID_INIT: dict[str, Any] = {"look": "classic", "layout": "dagre", "flowchart": {"wrappingWidth": 200}}
+
+
 def _set_defaults(config: Config) -> None:
     # _raw_config holds what conf.py set, and _overrides what -D set; Sphinx keeps no other record
     # of a setting's source. MyST reads its settings at builder-inited, after this.
     for name, value in DEFAULTS.items():
         if name in config and name not in config._raw_config and name not in config._overrides:
             setattr(config, name, list(value) if isinstance(value, list) else value)
+    if "mermaid_init_config" in config:
+        own = dict(config.mermaid_init_config or {})
+        config.mermaid_init_config = {
+            **MERMAID_INIT,
+            **own,
+            "flowchart": {**MERMAID_INIT["flowchart"], **own.get("flowchart", {})},
+        }
     if "html_title" not in config._raw_config and "html_title" not in config._overrides:
         config.html_title = config.project
 

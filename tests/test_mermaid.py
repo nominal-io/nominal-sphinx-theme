@@ -57,3 +57,25 @@ def test_listed_extension_and_conf_py_win(tmp_path):
     app, html = build(tmp_path, conf)
     assert app.statuscode == 0
     assert app.config.mermaid_height == "300px"
+
+
+def test_mermaid_12_with_the_classic_look(tmp_path):
+    app, html = build(tmp_path)
+    assert "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs" in html
+    assert app.config.mermaid_init_config == {
+        "startOnLoad": False,
+        "look": "classic",
+        "layout": "dagre",
+        "flowchart": {"wrappingWidth": 200},
+    }
+
+
+def test_project_mermaid_settings_win_setting_by_setting(tmp_path):
+    conf = CONF + 'mermaid_init_config = {"layout": "elk", "flowchart": {"curve": "linear"}, "themeVariables": {"fontFamily": "Geist"}}\n'
+    app, _ = build(tmp_path, conf)
+    assert app.config.mermaid_init_config == {
+        "look": "classic",
+        "layout": "elk",
+        "flowchart": {"wrappingWidth": 200, "curve": "linear"},
+        "themeVariables": {"fontFamily": "Geist"},
+    }

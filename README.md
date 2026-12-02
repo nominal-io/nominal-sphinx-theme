@@ -84,6 +84,7 @@ setting in `conf.py`, or on the command line with `-D`, wins. The MyST ones appl
 | `myst_heading_anchors` | `6` |
 | `myst_links_external_new_tab` | `True`: Markdown links to other sites open in a new tab |
 | `mermaid_height` | `"auto"`: each diagram is as tall as its content |
+| `mermaid_version` | `"12.4.1"`: see [Mermaid diagrams](#mermaid-diagrams) |
 | `codeautolink_concat_default` | `True`: a page's code blocks run in order, so a name imported in one links in later ones |
 | `suppress_warnings` | `["codeautolink.parse_block"]`: a Python block that doesn't parse, such as a signature with types, stays unlinked instead of warning |
 
@@ -221,6 +222,13 @@ flowchart TB
 
 `config` and `title` become the directive's options, and `name` the diagram's HTML id, for a
 stylesheet to style one diagram.
+
+Diagrams use Mermaid 12.4.1, which includes the ELK layout, so `mermaid_include_elk` isn't needed.
+They draw as they did before Mermaid 12 changed its defaults: in Mermaid's classic look, with the
+dagre layout unless a diagram asks for another, and with labels wrapped at 200px. The theme adds
+these to `mermaid_init_config`, and a project's own `mermaid_init_config` wins, setting by setting.
+dev.nominal.io serves the same Mermaid version from its own site (`scripts/shared.py` in
+nominal-io/dev.nominal.io), so change the two together.
 
 In dark mode, diagrams keep the colors of Mermaid's dark theme; Shibuya would otherwise invert them.
 The fullscreen button is an icon in the diagram's bottom-right corner.
