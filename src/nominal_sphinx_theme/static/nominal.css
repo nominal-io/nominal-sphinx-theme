@@ -19,6 +19,15 @@
   --sy-c-link-hover: #6b6b6b;
 }
 
+/* On Windows, Shibuya puts a flag-emoji font from jsDelivr first in the text and code fonts. Our pages
+   have no flag emoji, so leave it out: nothing uses the font, and browsers never fetch it. */
+.win {
+  font-family: var(--sy-f-text);
+}
+.win .highlight > pre {
+  font-family: var(--sy-f-mono);
+}
+
 /* Light mode, as DESIGN.md's tokens: a white page (background), a muted header, footer and code
    blocks (background-muted), white cards (background-raised), and its text and border colors. */
 :root,
