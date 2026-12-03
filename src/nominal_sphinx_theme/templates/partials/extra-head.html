@@ -1,4 +1,8 @@
 {#- Shibuya's empty partials/extra-head.html, in <head>. Marks the page as running JavaScript before it
     first renders, so nominal.css draws the bar on code blocks only where nominal.js and sphinx-copybutton
-    fill it in, without the bar appearing late and pushing the page down. -#}
+    fill it in, without the bar appearing late and pushing the page down.
+
+    Before it, the page's own meta tags (`html_meta` in MyST front matter, or a `meta` directive), such as
+    its description. Shibuya's base.html leaves out the `metatags` that Sphinx's basic theme writes. -#}
+{{ metatags }}
 <script>document.documentElement.classList.add("nominal-js");</script>
