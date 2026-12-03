@@ -6,7 +6,7 @@ description: Nominal's shared rules for writing docs and docstrings. Use when wr
 # Nominal docs
 
 - These are shared rules for all Nominal developer-facing docs.
-- Each repo's `README.md` or `AGENTS.md` gives its folders, build commands and layout. Read it too.
+- Each repo's `README.md` or `AGENTS.md` gives its folders, build commands, and layout. Read it too.
 - Docs published on dev.nominal.io, the docs hub: read [hub.md](hub.md).
 - Docstrings: read the file for the language.
   - Python: [python.md](python.md)
@@ -53,7 +53,7 @@ Most repos split docs into three types. Folders and names differ per project.
 
 ### Reference
 
-- For: a user looking up a specific class, function, field or limit.
+- For: a user looking up a specific class, function, field, or limit.
 - Covers: a library from an API perspective. 
 - Format: mostly generated from docstrings, layout controlled with myst markdown+sphinx. 
 
@@ -71,7 +71,7 @@ Most repos split docs into three types. Folders and names differ per project.
 
 - Public repos are public, including `%` comments. Never include customer information.
 - Accuracy is the top priority. Accurate doesn't mean complete.
-- Say only what a source backs. Check claims against code, changelogs or an engineer.
+- Say only what a source backs. Check claims against code, changelogs, or an engineer.
 - Frequency claims ("common", "usually") need evidence such as tickets, or stay out.
 - Don't name private backend or frontend repos, the database, or other private stack details. Say "the underlying data store".
 - Libraries a public client imports are public. Name them where the reader needs them, such as in imports.
@@ -90,7 +90,7 @@ Most repos split docs into three types. Folders and names differ per project.
 - Give the instruction, not the mechanism behind it.
 - Exact rules and rare edge cases go in reference pages or error messages.
 - Too much detail at once overwhelms. Leaving out common failure modes frustrates. Balance the two.
-- Match page length to the task. No filler sections, recaps or stacked caveats.
+- Match page length to the task. No filler sections, recaps, or stacked caveats.
 - Assume widely used standards. Write "ISO 8601", don't explain it.
 - Nominal limitations that may change: show what works ("this example exports format X"), not the limit ("Nominal only supports X").
 - Limits set by outside standards or protocols: state them plainly, with the workaround.
@@ -101,7 +101,7 @@ Most repos split docs into three types. Folders and names differ per project.
 - Don't announce. Delete a sentence that only says the next one is worth reading ("Let's take a look:").
 - Don't describe the page. Readers can see its structure.
 - The lead paragraph (`{.lead}`) or page opening says what the subject does and what it needs, in one or two sentences. It doesn't list the sections.
-- Don't sell. State what the code does, not how good it is: no "seamless", "powerful", "easy", "simply" or "just".
+- Don't sell. State what the code does, not how good it is: no "seamless", "powerful", "easy", "simply", or "just".
 - Don't grade sources ("the client docs explain this well"). Link or quote them.
 - Cut empty openers: "note that", "it is worth noting", "in fact", "of course", "interestingly", "importantly", "the key insight is".
 - No rhetorical shape: no triples for rhythm, no one-line paragraph for effect, no metaphor where a plain name exists.
@@ -113,14 +113,14 @@ Most repos split docs into three types. Folders and names differ per project.
 
 - Lead each section with what the feature is for. Make the example show exactly that.
 - Use values a reader would really use.
-- Leave out filters, options and placeholders the point doesn't need. Don't invent filters.
+- Leave out filters, options, and placeholders the point doesn't need. Don't invent filters.
 - To show syntax, use placeholders (`WHERE name = <channel name>`), not made-up literals.
 - In code, write a date or time that doesn't matter as noon UTC on January 1 of the current year, such as `2026-01-01T12:00:00Z`, so readers can tell it's arbitrary. Sample output can keep the values a real query returned.
 - Examples under about 30 lines follow these rules strictly. Full applications can relax them.
 
 ### Clear references
 
-- Every "this", "that" and "it" must be clear to the reader.
+- Every "this", "that", and "it" must be clear to the reader.
 - Referring back to an earlier section is fine ("the tags section above").
 - Referring back to a specific item far away is not ("the query two pages up").
 - "Also counts" and similar work only in the same sentence as the thing they point to.
@@ -135,6 +135,7 @@ Most repos split docs into three types. Folders and names differ per project.
 - Items that depend on each other, or form one explanation, become prose.
 - A long item is a reason to trim it, not to drop the list.
 - Use semicolons rarely. Use one only when it reads faster than two sentences.
+- Use the Oxford comma in a list of three or more items: "assets, runs, and workbooks".
 
 ### Links
 
@@ -154,7 +155,7 @@ Most repos split docs into three types. Folders and names differ per project.
 - Use the names Nominal uses: asset, dataset, channel, workbook, profile. Where this is ambiguous (physical asset vs nominal asset) use a qualifier like "nominal asset" or "metadata asset" consistently. Only use this qualifier when it is actually ambiguous.
 - "REST API" or "gRPC API", never bare "API". The SDKs are APIs too.
 - UI labels keep their own wording: "API key", the **API keys** page.
-- Graphical interface: "user interface" or "UI". Command line: "CLI", "command line interface" or "terminal interface".
+- Graphical interface: "user interface" or "UI". Command line: "CLI", "command line interface", or "terminal interface".
 - Product: "Nominal" or "the Nominal platform", not "Nominal Core".
 - "Nominal for Developers" is only the client-access product without the UI. Use "Nominal" for anything the whole platform does.
 - Don't use "load bearing" unless the topic is physical loads.
@@ -162,8 +163,8 @@ Most repos split docs into three types. Folders and names differ per project.
 
 ### Tables
 
-- Right-align columns of quantities, such as counts, measurements and durations, with `---:` in the separator row.
-- Left-align text, and numbers that are labels, such as IDs, years and versions.
+- Right-align columns of quantities, such as counts, measurements, and durations, with `---:` in the separator row.
+- Left-align text, and numbers that are labels, such as IDs, years, and versions.
 - In a right-aligned column, give each value the same number of decimal places.
 
 ### Files
