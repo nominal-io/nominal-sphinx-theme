@@ -140,6 +140,7 @@ Most repos split docs into three types. Folders and names differ per project.
 
 - Link wherever it helps, even if the page already links there.
 - Don't link the same place in every paragraph.
+- Put the link on the action. Write "If your team already has an extractor image, [upload and register it](register.md)", not "upload it, as [Register an image](register.md) shows." When the linked page is about the action you just named, don't add an "as [page] describes" ending.
 
 ### UI instructions
 
