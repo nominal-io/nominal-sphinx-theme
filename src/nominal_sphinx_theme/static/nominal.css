@@ -503,6 +503,17 @@ dl.rust > dd {
   --yue-c-th-background: var(--gray-a4);
 }
 
+/* Shibuya stretches every table to the column's full width, which spreads a short table's
+   columns across the page. Size tables to their content instead, up to the column's width. */
+.yue .table-wrapper {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.yue .table-wrapper table {
+  width: auto;
+}
+
 /* A wide HTML output, such as a DataFrame with many columns, scrolls inside the page's column
    instead of running past it. */
 .cell_output .output.text_html {
