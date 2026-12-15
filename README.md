@@ -461,4 +461,5 @@ To use it in a repo, add this to the repo's `.claude/settings.json`:
 
 - Repo-specific details (docs folders, build commands, layout) go in that repo's own docs skill or `AGENTS.md`.
 - [`hub.md`](skills/nominal-docs/hub.md) is for repos whose docs dev.nominal.io publishes: where things go, and how theme updates reach them. It names `sites.toml` in dev.nominal.io as the list of those repos rather than copying it.
+- [`reviews.md`](skills/nominal-docs/reviews.md) is for reviewing existing pages: what to check before changing them, the reviews worth running across a docs set, and how to split one among agents.
 - The Style section and the docstring files are written by people. Change them through a PR here.
