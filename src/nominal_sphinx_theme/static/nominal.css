@@ -9,7 +9,9 @@
   --sy-f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --nominal-f-label: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --nominal-label-tracking: 0.1em;
-  /* nominal.io's brand green: the bar on the left nav's current page */
+  /* nominal.io's brand green, the design system's color.brand.base (oklch(0.617 0.135 148.2)), and the
+     docs' one color accent. As on nominal.io, it marks only what's current, live, or passed, such as the
+     bar on the left nav's current page. */
   --nominal-green: #419b55;
   --accent-9: #0c0c0c;
   --accent-10: #333333;

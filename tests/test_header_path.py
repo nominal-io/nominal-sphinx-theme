@@ -8,8 +8,8 @@ from sphinx.util.docutils import docutils_namespace
 
 import nominal_sphinx_theme
 
-# the DEV link after the Nominal logo (templates/nominal/path.html)
-LINK = re.compile(r'<a href="([^"]*)" title="Nominal (developer docs)"([^>]*)>')
+# the DOCS link after the Nominal logo (templates/nominal/path.html)
+LINK = re.compile(r'<a href="([^"]*)" title="Nominal (docs)"([^>]*)>')
 TEMPLATES = Path(nominal_sphinx_theme.__file__).parent / "templates"
 
 
@@ -34,13 +34,13 @@ def links(page: Path) -> dict[str, tuple[str, str]]:
 
 def test_docs_leads_to_the_hub(tmp_path):
     out = build(tmp_path)
-    assert links(out / "index.html") == {"developer docs": ("../", "")}
-    assert links(out / "guide" / "index.html")["developer docs"] == ("../../", "")
+    assert links(out / "index.html") == {"docs": ("../", "")}
+    assert links(out / "guide" / "index.html")["docs"] == ("../../", "")
 
 
 def test_the_hub_link_can_be_set(tmp_path):
     out = build(tmp_path, 'nominal_hub_url = "https://dev.nominal.io/"\n')
-    assert links(out / "index.html") == {"developer docs": ("https://dev.nominal.io/", "")}
+    assert links(out / "index.html") == {"docs": ("https://dev.nominal.io/", "")}
 
 
 def test_without_a_hub_docs_opens_nominal_docs_in_a_new_tab():
@@ -48,15 +48,15 @@ def test_without_a_hub_docs_opens_nominal_docs_in_a_new_tab():
     macro = Environment(loader=FileSystemLoader(TEMPLATES)).get_template("nominal/path.html").module.docs_path
     page = str(macro("https://example.com/docs/"))
     assert LINK.findall(page) == [
-        ("https://example.com/docs/", "developer docs", ' target="_blank" rel="noopener noreferrer"')
+        ("https://example.com/docs/", "docs", ' target="_blank" rel="noopener noreferrer"')
     ]
 
 
 def test_the_hub_home_links_to_itself(tmp_path):
     # the hub's own home page, at the site's root
     out = build(tmp_path, "nominal_hub_depth = 0\n")
-    assert links(out / "index.html")["developer docs"] == ("./", "")
-    assert links(out / "guide" / "index.html")["developer docs"] == ("../", "")
+    assert links(out / "index.html")["docs"] == ("./", "")
+    assert links(out / "guide" / "index.html")["docs"] == ("../", "")
 
 
 def test_header_parts_can_be_left_out(tmp_path):
