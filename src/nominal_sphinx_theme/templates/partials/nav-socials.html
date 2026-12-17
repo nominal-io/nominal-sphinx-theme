@@ -1,5 +1,6 @@
 {#- The project's social icons (nav_socials; none by default), then the header's buttons that nominal_header_buttons names; the lock on
-    Product Guides marks that it needs a sign-in. -#}
+    Product Guides marks that it needs a sign-in. Open app leads to the docs hub's page of Nominal's instances (open-app/ under the
+    hub's home page, as DOCS finds it), since each instance has its own address. -#}
 {%- if theme_nav_socials -%}
 <div class="sy-head-socials">
   {%- include "components/nav-socials.html" -%}
@@ -12,5 +13,5 @@
 <a class="nominal-btn" href="https://nominal.io/request-demo">Request a demo</a>
 {%- endif %}
 {%- if "open-app" in nominal_header_buttons %}
-<a class="nominal-btn nominal-btn-filled" href="https://app.gov.nominal.io/home">Open app</a>
+<a class="nominal-btn nominal-btn-filled" href="{{ nominal_hub_url }}open-app/">Open app</a>
 {%- endif %}
