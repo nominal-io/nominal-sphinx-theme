@@ -80,7 +80,7 @@ setting in `conf.py`, or on the command line with `-D`, wins. The MyST ones appl
 | `html_title` | `project` |
 | `html_copy_source` | `False` |
 | `myst_enable_extensions` | `["colon_fence", "deflist", "attrs_inline", "attrs_block", "fieldlist"]` |
-| `myst_fence_as_directive` | `["mermaid"]`: a ```` ```mermaid ```` fence is a diagram |
+| `myst_fence_as_directive` | `["mermaid"]`: a ```` ```mermaid ```` fence is a diagram, unless `nominal_mermaid = False` |
 | `myst_heading_anchors` | `6` |
 | `myst_links_external_new_tab` | `True`: Markdown links to other sites open in a new tab |
 | `mermaid_height` | `"auto"`: each diagram is as tall as its content |
@@ -231,6 +231,11 @@ nominal-io/dev.nominal.io), so change the two together.
 
 In dark mode, diagrams keep the colors of Mermaid's dark theme; Shibuya would otherwise invert them.
 The fullscreen button is an icon in the diagram's bottom-right corner.
+
+A project that draws its diagrams itself sets `nominal_mermaid = False` in `conf.py`. The theme then
+leaves out sphinxcontrib-mermaid, and with it Mermaid's script, which sphinxcontrib-mermaid otherwise
+adds to the search and index pages too. A ```` ```mermaid ```` fence stays a code block, with the
+language `mermaid`, for the project's own extension to draw.
 
 ## Links in code
 

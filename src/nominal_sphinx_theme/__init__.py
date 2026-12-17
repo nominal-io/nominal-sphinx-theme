@@ -180,6 +180,8 @@ def _set_defaults(config: Config) -> None:
     # _raw_config holds what conf.py set, and _overrides what -D set; Sphinx keeps no other record
     # of a setting's source. MyST reads its settings at builder-inited, after this.
     for name, value in DEFAULTS.items():
+        if name == "myst_fence_as_directive" and not config.nominal_mermaid:
+            continue  # without Mermaid, a ```mermaid fence stays a code block for the project to draw
         if name in config and name not in config._raw_config and name not in config._overrides:
             setattr(config, name, list(value) if isinstance(value, list) else value)
     if "mermaid_init_config" in config:
@@ -429,9 +431,13 @@ def setup(app: Sphinx) -> dict[str, Any]:
     app.setup_extension("nominal_sphinx_theme.snippet_directive")
     # stand-ins for the UUIDs in executed notebook outputs (output_ids.py)
     app.setup_extension("nominal_sphinx_theme.output_ids")
-    # Mermaid diagrams, with Mermaid's own front matter (mermaid_frontmatter.py)
-    app.setup_extension("sphinxcontrib.mermaid")
-    app.setup_extension("nominal_sphinx_theme.mermaid_frontmatter")
+    # Mermaid diagrams, with Mermaid's own front matter (mermaid_frontmatter.py), unless conf.py sets
+    # nominal_mermaid = False, for a project that draws its diagrams itself. Extensions load before
+    # Sphinx applies conf.py's values, so this reads conf.py's own.
+    app.add_config_value("nominal_mermaid", True, "env", types=[bool])
+    if app.config._raw_config.get("nominal_mermaid", True):
+        app.setup_extension("sphinxcontrib.mermaid")
+        app.setup_extension("nominal_sphinx_theme.mermaid_frontmatter")
     # names in code blocks link to their API docs, the project's own or, through intersphinx, other
     # sites' (see intersphinx())
     app.setup_extension("sphinx.ext.intersphinx")
