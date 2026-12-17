@@ -59,6 +59,17 @@ def test_the_hub_home_links_to_itself(tmp_path):
     assert links(out / "guide" / "index.html")["docs"] == ("../", "")
 
 
+OPEN_APP = re.compile(r'<a class="nominal-btn nominal-btn-filled" href="([^"]*)">Open app</a>')
+
+
+def test_open_app_leads_to_the_hubs_instance_page(tmp_path):
+    out = build(tmp_path)
+    assert OPEN_APP.findall((out / "guide" / "index.html").read_text()) == ["../../open-app/"]
+    (tmp_path / "set").mkdir()
+    out = build(tmp_path / "set", 'nominal_hub_url = "https://docs.nominal.io/"\n')
+    assert OPEN_APP.findall((out / "index.html").read_text()) == ["https://docs.nominal.io/open-app/"]
+
+
 def test_header_parts_can_be_left_out(tmp_path):
     page = build(tmp_path, 'project = "Demo"\n').joinpath("index.html").read_text()
     assert 'class="sy-head-brand"' in page and 'class="searchbox' in page
