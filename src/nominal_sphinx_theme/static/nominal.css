@@ -623,10 +623,6 @@ html.dark .sd-card:hover {
     margin-left: 0;
   }
 }
-.nominal-btn-icon {
-  flex-shrink: 0;
-  margin-right: 0.4rem;
-}
 .nominal-btn-filled {
   background-color: var(--sy-c-heading);
   color: var(--sy-c-background) !important;
