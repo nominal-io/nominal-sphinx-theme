@@ -60,7 +60,7 @@ the theme's templates or restyle its header in a repo; change them here.
 | `nominal_hub_depth`       | `1`     | How many folders the hub's home page is above the project's home, when `nominal_hub_url` is `None`. `0` for the hub's own home page. |
 | `nominal_header_project`  | `True`  | The project's logo or name after the Nominal logo. |
 | `nominal_header_search`   | `True`  | The search box in the header. |
-| `nominal_header_buttons`  | `["product-guides", "request-demo", "open-app"]` | The header's buttons to show. |
+| `nominal_header_buttons`  | `["product-guides", "request-demo", "open-app"]` | The header's buttons to show, in this order: `product-guides`, `faq` (the App guides FAQ on the hub; off by default), `request-demo`, `open-app`. |
 | `nominal_section_sidebar` | `True`  | Sidebar shows only the current tab's captioned toctrees.               |
 | `nominal_sidebar_open`    | `None`  | Sidebar groups fold under their captions. See [Folding sidebar groups](#folding-sidebar-groups). |
 | `nominal_ga_id`           | `"G-6KQ94CEW2M"` | Google Analytics measurement ID, dev.nominal.io's by default. `None` turns analytics off. |

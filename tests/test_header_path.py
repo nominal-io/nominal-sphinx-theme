@@ -70,6 +70,17 @@ def test_open_app_leads_to_the_hubs_instance_page(tmp_path):
     assert OPEN_APP.findall((out / "index.html").read_text()) == ["https://docs.nominal.io/open-app/"]
 
 
+FAQ = re.compile(r'<a class="nominal-btn" href="([^"]*)">FAQ</a>')
+
+
+def test_faq_shows_only_when_named_and_leads_to_the_hubs_faq(tmp_path):
+    out = build(tmp_path)
+    assert FAQ.findall((out / "index.html").read_text()) == []
+    (tmp_path / "named").mkdir()
+    out = build(tmp_path / "named", 'nominal_header_buttons = ["faq", "open-app"]\n')
+    assert FAQ.findall((out / "guide" / "index.html").read_text()) == ["../../app-guides/faq/"]
+
+
 def test_header_parts_can_be_left_out(tmp_path):
     page = build(tmp_path, 'project = "Demo"\n').joinpath("index.html").read_text()
     assert 'class="sy-head-brand"' in page and 'class="searchbox' in page

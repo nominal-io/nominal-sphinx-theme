@@ -1,6 +1,6 @@
 {#- The project's social icons (nav_socials; none by default), then the header's buttons that nominal_header_buttons names. Open
     app leads to the docs hub's page of Nominal's instances (open-app/ under the hub's home page, as DOCS finds it), since each
-    instance has its own address. -#}
+    instance has its own address. FAQ, which no project shows unless it names it, leads to the App guides FAQ on the hub. -#}
 {%- if theme_nav_socials -%}
 <div class="sy-head-socials">
   {%- include "components/nav-socials.html" -%}
@@ -8,6 +8,9 @@
 {%- endif -%}
 {%- if "product-guides" in nominal_header_buttons %}
 <a class="nominal-btn" href="https://docs.nominal.io/#guides">Product Guides</a>
+{%- endif %}
+{%- if "faq" in nominal_header_buttons %}
+<a class="nominal-btn" href="{{ nominal_hub_url }}app-guides/faq/">FAQ</a>
 {%- endif %}
 {%- if "request-demo" in nominal_header_buttons %}
 <a class="nominal-btn" href="https://nominal.io/request-demo">Request a demo</a>
