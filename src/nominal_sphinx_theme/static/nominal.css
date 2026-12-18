@@ -768,13 +768,18 @@ body:has(.sy-head) > .sy-container.body {
      FEATURED tab): a rounded top-left corner and a sloped right shoulder, --nominal-tab-shoulder wide.
      The shape is a clip-path on the link, so its outline is drawn by drop-shadows on the item around
      it, which follow the clipped edge. The current tab is filled with the page's color, open at the
-     bottom, and joins the sheet below it. */
+     bottom, and joins the sheet below it.
+     The row scrolls sideways (Shibuya's overflow), which would clip the first tab's left outline, so
+     it starts 1px further left with 1px of padding. Each link hangs 1px below its tab, cut off by the
+     row: the upward drop-shadow then reaches the bottom, so a slope's outline keeps its width to the
+     end rather than stepping in for its last pixel. */
   .nominal-two-row .sy-head-links {
     grid-area: tabs;
     align-self: stretch;
     align-items: flex-end;
-    margin-left: calc(var(--nominal-tabs-indent) - 0.875rem);
-    padding: 0;
+    margin-left: calc(var(--nominal-tabs-indent) - 0.875rem - 1px);
+    padding: 0 0 0 1px;
+    overflow-y: hidden;
   }
   .nominal-two-row .sy-head-links .link {
     height: calc(var(--nominal-tabs-row) - 0.375rem);
@@ -784,8 +789,9 @@ body:has(.sy-head) > .sy-container.body {
   }
   .nominal-two-row .sy-head-links .link > a,
   .nominal-two-row .sy-head-links .link > button {
-    height: 100%;
-    padding: 0 calc(0.5rem + var(--nominal-tab-shoulder)) 0 1rem;
+    align-self: flex-start;
+    height: calc(100% + 1px);
+    padding: 0 calc(0.5rem + var(--nominal-tab-shoulder)) 1px 1rem;
     /* the shade over the header's color, so the grid doesn't show through */
     background: var(--nominal-tab);
     clip-path: polygon(
